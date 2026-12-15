@@ -1,0 +1,48 @@
+/* ==========================================================================
+   InfoFut · UD8 · alternativo.css (tema "Estadio Nocturno")
+   Se aplica sobre estilos.css (que es persistente): aquí solo se
+   redefinen las propiedades personalizadas, sin duplicar reglas.
+   ========================================================================== */
+
+:root {
+    /* Paleta: principal, secundario, fondo y texto */
+    --color-primary: #4ade80;
+    --color-primary-dark: #22c55e;
+    --color-secondary: #86efac;
+    --color-bg: #0b140e;
+    --color-text: #e6f0ea;
+    --color-heading: #fff;
+    --color-muted: #adc2b4;
+
+    /* Superficies y bordes */
+    --color-surface: #112117;
+    --color-surface-alt: #193323;
+    --color-border: #1e3828;
+
+    /* Zonas oscuras */
+    --color-dark: #050a07;
+    --color-on-dark: #f3f7f4;
+    --color-on-dark-muted: #9cb3a4;
+    --color-on-primary: #050a07;
+
+    /* Enlaces y foco */
+    --color-link: #4ade80;
+    --color-link-hover: #bbf7d0;
+    --color-link-visited: #6ee7b7;
+    --color-focus: rgba(74, 222, 128, 0.4);
+
+    /* Hero */
+    --hero-bg: #020a05;
+    --hero-border: #22422f;
+
+    /* Cabeceras de tarjeta de noticia */
+    --media-default-bg: #0a140e;
+    --media-default-text: #e6f0ea;
+    --media-featured-bg: #22c55e;
+    --media-featured-text: #050a07;
+    --media-secondary-bg: #15803d;
+    --media-secondary-text: #fff;
+
+    /* Mapa en modo oscuro */
+    --map-filter: invert(90%) hue-rotate(180deg);
+}
