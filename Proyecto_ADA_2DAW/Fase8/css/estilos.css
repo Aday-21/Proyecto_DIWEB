@@ -1,6 +1,20 @@
 /* ==========================================================================
    InfoFut · UD8 · estilos.css (tema claro, siempre activo)
    El tema "Estadio Nocturno" (alternativo.css) solo redefine las variables.
+
+   ÍNDICE
+   1. Propiedades personalizadas
+   2. Base y tipografía
+   3. Estructura y distribución (float + clearfix)
+   4. Cabecera y pie
+   5. Menú de navegación (position: sticky)
+   6. Marcador
+   7. Hero (relative / absolute / z-index / gradiente)
+   8. Botones y paneles (modelo de cajas)
+   9. Tarjetas de competición y de noticia
+   10. Tabla y mapa
+   11. Formulario
+   12. Adaptación a tablet y móvil
    ========================================================================== */
 
 /* ==========================================================================
@@ -30,12 +44,13 @@
     /* Enlaces y foco */
     --color-link: #795f10;
     --color-link-hover: #a17d12;
-    --color-link-visited: #5c490c;
+    --color-link-visited: #6b4f8f;
     --color-focus: rgba(212, 175, 55, 0.4);
 
     /* Hero */
     --hero-bg: #000;
     --hero-border: #2b2b2b;
+    --hero-overlay: rgba(0, 0, 0, 0.75);
 
     /* Cabeceras de tarjeta de noticia */
     --media-default-bg: #222;
@@ -53,10 +68,13 @@
     --space-m: 16px;
     --space-l: 24px;
     --space-xl: 36px;
+    --space-xxl: 56px;
+    --space-card: 22px;
     --radius-s: 5px;
     --radius-m: 10px;
     --radius-l: 12px;
     --sidebar-width: 290px;
+    --mark-size: 40px;
 
     /* Tipografía */
     --font-base: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -132,7 +150,9 @@ a:active {
     color: var(--color-primary-dark);
 }
 
-.eyebrow {
+/* Antetítulo: también lo usan las tarjetas de noticia */
+.eyebrow,
+.news-card__eyebrow {
     margin: 0 0 4px;
     color: var(--color-secondary);
     font-size: 0.75rem;
@@ -165,16 +185,8 @@ a:active {
 }
 
 /* ==========================================================================
-   3. ESTRUCTURA Y DISTRIBUCIÓN (float, inline-block y posicionamiento)
+   3. ESTRUCTURA Y DISTRIBUCIÓN (float, clearfix y anchos)
    ========================================================================== */
-.site-header,
-.nav,
-.score-strip,
-.site-footer {
-    background: var(--color-dark);
-    color: var(--color-on-dark);
-}
-
 .header-inner,
 .nav__list,
 .footer-inner,
@@ -185,12 +197,12 @@ a:active {
 }
 
 .page-shell {
-    padding: var(--space-xl) 0 60px;
+    padding: var(--space-xl) 0 var(--space-xxl);
 }
 
 .page-heading {
     max-width: 760px;
-    margin-bottom: 26px;
+    margin-bottom: var(--space-l);
 }
 
 /* Contenedores que envuelven elementos flotantes (clearfix) */
@@ -204,6 +216,49 @@ a:active {
     content: "";
     display: table;
     clear: both;
+}
+
+/* Contenido principal + barra lateral */
+.primary-content {
+    float: left;
+    width: calc(100% - var(--sidebar-width) - var(--space-l));
+}
+
+.sidebar {
+    float: right;
+    width: var(--sidebar-width);
+}
+
+.content-layout {
+    margin-bottom: var(--space-l);
+}
+
+/* Rejillas de 3 columnas con float */
+.competition-card,
+.news-card {
+    float: left;
+    width: calc((100% - 2 * var(--space-m)) / 3);
+    margin-right: var(--space-m);
+    overflow-wrap: break-word;
+}
+
+.competition-card:last-child,
+.news-card:last-child {
+    margin-right: 0;
+}
+
+.competition-grid,
+.news-grid {
+    margin-bottom: var(--space-l);
+}
+
+/* ==========================================================================
+   4. CABECERA Y PIE
+   ========================================================================== */
+.site-header,
+.site-footer {
+    background: var(--color-dark);
+    color: var(--color-on-dark);
 }
 
 /* Cabecera: marca a la izquierda, lema a la derecha */
@@ -245,52 +300,46 @@ a:active {
     line-height: 44px;
 }
 
-/* Contenido principal + barra lateral */
-.primary-content {
-    float: left;
-    width: calc(100% - var(--sidebar-width) - var(--space-l));
+/* Pie */
+.footer-inner {
+    padding: var(--space-l) 0;
 }
 
-.sidebar {
+.footer-inner p {
+    margin: 0;
+}
+
+.footer-inner p:first-child {
+    float: left;
+}
+
+.footer-inner p:last-child {
     float: right;
-    width: var(--sidebar-width);
 }
 
-.content-layout {
-    margin-bottom: var(--space-l);
+.footer-inner a,
+.footer-inner a:visited {
+    color: var(--color-primary);
 }
 
-/* Rejillas de 3 columnas con float */
-.competition-card,
-.news-card {
-    position: relative;
-    float: left;
-    width: calc((100% - 2 * var(--space-m)) / 3);
-    margin-right: var(--space-m);
-}
-
-.competition-card:last-child,
-.news-card:last-child {
-    margin-right: 0;
-}
-
-.competition-grid,
-.news-grid {
-    margin-bottom: var(--space-l);
+.footer-inner a:hover,
+.footer-inner a:focus {
+    color: var(--color-on-dark);
 }
 
 /* ==========================================================================
-   4. MENÚ DE NAVEGACIÓN (position: sticky)
+   5. MENÚ DE NAVEGACIÓN (position: sticky)
    ========================================================================== */
 .nav {
     position: sticky;
     top: 0;
     z-index: 100;
     border-bottom: 3px solid var(--color-primary);
+    background: var(--color-dark);
+    color: var(--color-on-dark);
 }
 
 .nav__list {
-    margin: 0 auto;
     padding: 0;
     list-style: none;
 }
@@ -300,6 +349,7 @@ a:active {
     margin-right: 6px;
 }
 
+/* Estados: normal, visitado, página actual, hover/foco y pulsado */
 .nav__link {
     display: block;
     padding: 12px 16px;
@@ -308,13 +358,17 @@ a:active {
 }
 
 .nav__link:visited {
-    color: var(--color-on-dark);
+    color: var(--color-on-dark-muted);
+}
+
+.nav__link--active,
+.nav__link--active:visited {
+    color: var(--color-primary);
+    box-shadow: inset 0 -4px 0 var(--color-primary);
 }
 
 .nav__link:hover,
-.nav__link:focus,
-.nav__link--active,
-.nav__link--active:visited {
+.nav__link:focus {
     background: var(--color-primary);
     color: var(--color-on-primary);
     outline: none;
@@ -325,9 +379,13 @@ a:active {
     color: var(--color-on-primary);
 }
 
-/* Marcador */
+/* ==========================================================================
+   6. MARCADOR
+   ========================================================================== */
 .score-strip {
     padding: var(--space-s) 5%;
+    background: var(--color-dark);
+    color: var(--color-on-dark);
     font-size: 0.85rem;
     text-align: center;
 }
@@ -348,18 +406,19 @@ a:active {
 }
 
 /* ==========================================================================
-   5. FONDOS: HERO (position relative/absolute + z-index + gradiente)
+   7. HERO (position relative/absolute + z-index + gradiente)
    ========================================================================== */
 .hero {
     position: relative;
+    z-index: 0;
     min-height: 290px;
-    margin-bottom: 28px;
-    padding: 56px 6%;
+    margin-bottom: var(--space-l);
+    padding: var(--space-xxl) 6%;
     overflow: hidden;
     border: 1px solid var(--hero-border);
     border-radius: var(--radius-l);
     background: url("../InfoFut_Logo.png") right 3% center / auto 95% no-repeat, var(--hero-bg);
-    color: #fff;
+    color: var(--color-on-dark);
 }
 
 /* Capa de degradado sobre la imagen (z-index 0) */
@@ -374,30 +433,26 @@ a:active {
     background: linear-gradient(90deg, var(--hero-bg) 40%, transparent 100%);
 }
 
-/* Contenido por encima de la capa (z-index 1) */
+/* Contenido por encima de la capa (z-index 1), sin invadir la zona del logo */
 .hero__content {
     position: relative;
     z-index: 1;
-    max-width: 600px;
+    max-width: 55%;
 }
 
 .hero h1 {
-    margin: 8px 0;
-    color: #fff;
+    margin: var(--space-s) 0;
+    color: var(--color-on-dark);
     font-size: 3rem;
 }
 
 .hero h1 span,
-.eyebrow--hero {
+.hero .eyebrow--hero {
     color: var(--color-primary);
 }
 
-.hero p {
-    color: #fff;
-}
-
 /* ==========================================================================
-   6. COMPONENTES: BOTONES, PANELES Y TARJETAS (modelo de cajas)
+   8. BOTONES Y PANELES (modelo de cajas)
    ========================================================================== */
 .btn {
     display: inline-block;
@@ -430,22 +485,26 @@ a:active {
     color: var(--color-on-primary);
 }
 
-.btn:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
+/* Caja común de paneles y tarjetas */
 .panel,
 .competition-card,
 .news-card {
-    padding: 22px;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-m);
     background: var(--color-surface);
 }
 
+.panel,
+.competition-card {
+    padding: var(--space-card);
+}
+
 .panel {
     margin-bottom: var(--space-l);
+}
+
+.accent-panel {
+    background: var(--color-surface-alt);
 }
 
 .panel p,
@@ -455,9 +514,9 @@ a:active {
     color: var(--color-muted);
 }
 
+/* Los antetítulos dentro de paneles recuperan su color (mayor especificidad que ".panel p") */
 .panel .eyebrow,
-.competition-card .eyebrow,
-.news-card__eyebrow {
+.competition-card .eyebrow {
     color: var(--color-secondary);
 }
 
@@ -495,26 +554,59 @@ a:active {
     margin-top: var(--space-l);
 }
 
-/* Tarjetas de competición */
+.live-pill {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: var(--color-surface-alt);
+    color: var(--color-secondary);
+    font-weight: bold;
+}
+
+.attribute-list code {
+    padding: 2px 5px;
+    border-radius: 3px;
+    background: var(--color-surface-alt);
+    color: var(--color-secondary);
+}
+
+.external-reference {
+    margin-bottom: 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--color-border);
+}
+
+.placeholder-card {
+    margin-top: var(--space-m);
+    padding: var(--space-m);
+    border: 1px dashed var(--color-secondary);
+    border-radius: var(--radius-s);
+}
+
+/* ==========================================================================
+   9. TARJETAS DE COMPETICIÓN Y DE NOTICIA
+   ========================================================================== */
+/* Tarjeta de competición: relative como contenedor de la flecha absolute */
 .competition-card {
+    position: relative;
     min-height: 170px;
 }
 
 .competition-card > div {
-    margin-left: 54px;
+    margin-left: calc(var(--mark-size) + var(--space-m));
     padding-right: 20px;
 }
 
-.competition-mark {
+.competition-card .competition-mark {
     float: left;
-    width: 40px;
-    height: 40px;
+    width: var(--mark-size);
+    height: var(--mark-size);
     margin: 0;
     border-radius: 50%;
     background: var(--color-surface-alt);
     color: var(--color-secondary);
     font-weight: bold;
-    line-height: 40px;
+    line-height: var(--mark-size);
     text-align: center;
 }
 
@@ -531,19 +623,9 @@ a:active {
     font-size: 1.2rem;
 }
 
-.live-pill {
-    display: inline-block;
-    padding: 5px 9px;
-    border-radius: 20px;
-    background: var(--color-surface-alt);
-    color: var(--color-secondary);
-    font-weight: bold;
-}
-
 /* Tarjetas de noticia (BEM) */
 .news-card {
     min-height: 400px;
-    padding: 0;
     overflow: hidden;
 }
 
@@ -568,35 +650,15 @@ a:active {
 }
 
 .news-card__body {
-    padding: 18px;
+    padding: var(--space-m);
 }
 
 .news-card__title {
     font-size: 1.2rem;
 }
 
-.attribute-list code {
-    padding: 2px 5px;
-    border-radius: 3px;
-    background: var(--color-surface-alt);
-    color: var(--color-secondary);
-}
-
-.external-reference {
-    margin-bottom: 0;
-    padding-top: 12px;
-    border-top: 1px solid var(--color-border);
-}
-
-.placeholder-card {
-    margin-top: 18px;
-    padding: 18px;
-    border: 1px dashed var(--color-secondary);
-    border-radius: var(--radius-s);
-}
-
 /* ==========================================================================
-   7. TABLA Y MAPA
+   10. TABLA Y MAPA
    ========================================================================== */
 .table-wrap {
     overflow-x: auto;
@@ -634,10 +696,6 @@ tbody th {
     color: var(--color-muted);
 }
 
-.accent-panel {
-    background: var(--color-surface-alt);
-}
-
 .map-frame {
     overflow: hidden;
     border-radius: var(--radius-s);
@@ -652,7 +710,7 @@ tbody th {
 }
 
 /* ==========================================================================
-   8. FORMULARIO
+   11. FORMULARIO
    ========================================================================== */
 .form__group {
     margin-bottom: var(--space-m);
@@ -676,6 +734,11 @@ tbody th {
     color: var(--color-text);
     font-family: inherit;
     font-size: 1rem;
+}
+
+.form__control::placeholder {
+    color: var(--color-muted);
+    opacity: 1;
 }
 
 .form__control:hover {
@@ -716,44 +779,35 @@ textarea.form__control {
 }
 
 /* ==========================================================================
-   9. PIE
+   12. ADAPTACIÓN A TABLET Y MÓVIL
    ========================================================================== */
-.footer-inner {
-    padding: var(--space-l) 0;
-}
 
-.footer-inner p {
-    margin: 0;
-}
-
-.footer-inner p:first-child {
-    float: left;
-}
-
-.footer-inner p:last-child {
-    float: right;
-}
-
-.footer-inner a,
-.footer-inner a:visited {
-    color: var(--color-primary);
-}
-
-.footer-inner a:hover,
-.footer-inner a:focus {
-    color: var(--color-on-dark);
-}
-
-/* ==========================================================================
-   10. AJUSTE PARA MÓVILES
-   ========================================================================== */
-@media (max-width: 700px) {
-    .brand,
-    .tagline,
+/* Tablet: una sola columna y hero con capa opaca para que el texto se lea */
+@media (max-width: 900px) {
     .primary-content,
     .sidebar,
     .competition-card,
-    .news-card,
+    .news-card {
+        float: none;
+        width: 100%;
+        min-height: 0;
+        margin-right: 0;
+        margin-bottom: var(--space-m);
+    }
+
+    .hero__content {
+        max-width: 100%;
+    }
+
+    .hero::before {
+        background: var(--hero-overlay);
+    }
+}
+
+/* Móvil */
+@media (max-width: 700px) {
+    .brand,
+    .tagline,
     .section-heading > div,
     .section-heading > a,
     .section-heading > .live-pill,
@@ -762,16 +816,6 @@ textarea.form__control {
     .footer-inner p:first-child,
     .footer-inner p:last-child {
         float: none;
-    }
-
-    .primary-content,
-    .sidebar,
-    .competition-card,
-    .news-card {
-        width: 100%;
-        min-height: 0;
-        margin-right: 0;
-        margin-bottom: var(--space-m);
     }
 
     .news-teaser > div {
@@ -796,11 +840,7 @@ textarea.form__control {
 
     .hero {
         min-height: 260px;
-        padding: 28px;
-    }
-
-    .hero::before {
-        background: rgba(0, 0, 0, 0.75);
+        padding: var(--space-l);
     }
 
     .hero h1 {
